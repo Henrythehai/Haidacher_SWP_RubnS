@@ -1,0 +1,57 @@
+import random
+
+farben = ["Herz", "Karo", "Pik", "Kreuz"]
+stapel = []
+
+for farbe in farben:
+    for zahl in range(2, 15):
+        stapel.append((zahl, farbe))
+
+karten = random.sample(stapel, 5)
+zahlen = []
+kartenfarben = []
+
+for zahl, farbe in karten:
+    print(zahl, farbe)
+    zahlen.append(zahl)
+    kartenfarben.append(farbe)
+
+# Wie oft kommt jede Zahl vor?
+anzahl = []
+for zahl in range(2, 15):
+    anzahl.append(zahlen.count(zahl))
+
+# Haben alle Karten dieselbe Farbe?
+flush = kartenfarben.count(kartenfarben[0]) == 5
+
+# Folgen die Zahlen direkt aufeinander?
+zahlen.sort()
+strasse = True
+for i in range(4):
+    if zahlen[i] + 1 != zahlen[i + 1]:
+        strasse = False
+
+if zahlen == [2, 3, 4, 5, 14]:  # Ass, 2, 3, 4, 5
+    strasse = True
+
+# Beste Kombination ausgeben
+if flush and strasse and zahlen[0] == 10:
+    print("Royal Flush")
+elif flush and strasse:
+    print("Straight Flush")
+elif 4 in anzahl:
+    print("Vierling (Poker)")
+elif 3 in anzahl and 2 in anzahl:
+    print("Full House")
+elif flush:
+    print("Flush")
+elif strasse:
+    print("Straße")
+elif 3 in anzahl:
+    print("Drilling")
+elif anzahl.count(2) == 2:
+    print("Zwei Paare")
+elif 2 in anzahl:
+    print("Ein Paar")
+else:
+    print("Höchste Karte:", max(zahlen))
