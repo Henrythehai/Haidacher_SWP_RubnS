@@ -1,30 +1,29 @@
 import random
 
 farben = ["Herz", "Karo", "Pik", "Kreuz"]
-stapel = []
-
-for farbe in farben:
-    for zahl in range(2, 15):
-        stapel.append((zahl, farbe))
-
+stapel = list(range(52))
 karten = random.sample(stapel, 5)
+
 zahlen = []
 kartenfarben = []
 
-for zahl, farbe in karten:
+for karte in karten:
+    zahl = karte // 4 + 2
+    farbe = farben[karte % 4]
+
     print(zahl, farbe)
     zahlen.append(zahl)
     kartenfarben.append(farbe)
 
-# Wie oft kommt jede Zahl vor?
+# Gleiche Zahlen zählen
 anzahl = []
 for zahl in range(2, 15):
     anzahl.append(zahlen.count(zahl))
 
-# Haben alle Karten dieselbe Farbe?
+# Alle Karten haben dieselbe Farbe
 flush = kartenfarben.count(kartenfarben[0]) == 5
 
-# Folgen die Zahlen direkt aufeinander?
+# Zahlen folgen direkt aufeinander
 zahlen.sort()
 strasse = True
 for i in range(4):
