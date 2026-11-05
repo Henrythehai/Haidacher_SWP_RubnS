@@ -1,29 +1,28 @@
 import random
 
 farben = ["Herz", "Karo", "Pik", "Kreuz"]
-stapel = list(range(52))
-karten = random.sample(stapel, 5)
+stapel = list(range(52))  # Kartennummern von 0 bis 51
 
+karten = random.sample(stapel, 5)
 zahlen = []
 kartenfarben = []
 
 for karte in karten:
-    zahl = karte // 4 + 2
-    farbe = farben[karte % 4]
-
+    zahl = karte % 13 + 2  # 11=Bube, 12=Dame, 13=König, 14=Ass
+    farbe = farben[karte // 13]
     print(zahl, farbe)
     zahlen.append(zahl)
     kartenfarben.append(farbe)
 
-# Gleiche Zahlen zählen
+# Wie oft kommt jede Zahl vor?
 anzahl = []
 for zahl in range(2, 15):
     anzahl.append(zahlen.count(zahl))
 
-# Alle Karten haben dieselbe Farbe
+# Haben alle Karten dieselbe Farbe?
 flush = kartenfarben.count(kartenfarben[0]) == 5
 
-# Zahlen folgen direkt aufeinander
+# Folgen die Zahlen direkt aufeinander?
 zahlen.sort()
 strasse = True
 for i in range(4):
@@ -33,7 +32,6 @@ for i in range(4):
 if zahlen == [2, 3, 4, 5, 14]:  # Ass, 2, 3, 4, 5
     strasse = True
 
-# Beste Kombination ausgeben
 if flush and strasse and zahlen[0] == 10:
     print("Royal Flush")
 elif flush and strasse:
